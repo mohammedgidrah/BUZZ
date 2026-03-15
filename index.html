@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>Mexant - Financial HTML5 Template</title>
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/fontawesome.css">
+  <link rel="stylesheet" href="assets/css/templatemo-574-mexant.css">
+  <link rel="stylesheet" href="assets/css/owl.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    .wow { visibility: hidden; }
+
+    /* ── User Profile Section ── */
+    .user-profile-section {
+      padding: 80px 0;
+      background: #f9f9f9;
+    }
+    .user-profile-section .section-heading {
+      margin-bottom: 40px;
+    }
+    .profile-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      padding: 36px 30px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .profile-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+    .profile-card .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      display: block;
+      border: 4px solid #f0f0f0;
+    }
+    .profile-card .avatar-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0e0e0, #c8c8c8);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      color: #999;
+    }
+    .profile-card h5 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #222;
+    }
+    .profile-card .role {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    .profile-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .profile-card .profile-stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 16px;
+      margin-top: 4px;
+    }
+    .profile-card .stat span {
+      display: block;
+    }
+    .profile-card .stat .num {
+      font-size: 18px;
+      font-weight: 700;
+      color: #222;
+    }
+    .profile-card .stat .label {
+      font-size: 11px;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .profile-card .social-links {
+      margin-top: 14px;
+    }
+    .profile-card .social-links a {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 50%;
+      background: #f5f5f5;
+      color: #666;
+      font-size: 13px;
+      margin: 0 3px;
+      transition: background 0.3s, color 0.3s;
+      text-decoration: none;
+    }
+    .profile-card .social-links a:hover {
+      background: #222;
+      color: #fff;
+    }
+
+    /* ── Services Section ── */
+    .new-services-section {
+      padding: 80px 0;
+      background: #fff;
+    }
+    .new-services-section .section-heading {
+      margin-bottom: 50px;
+    }
+    .service-box {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 14px;
+      padding: 36px 28px;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 0;
+      background: linear-gradient(180deg, #43ba7f, #00ff80);
+      transition: height 0.4s ease;
+      border-radius: 14px 0 0 14px;
+    }
+    .service-box:hover::before { height: 100%; }
+    .service-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.10);
+      border-color: transparent;
+    }
+    .service-box .icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: #43ba7f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #43ba7f;
+      transition: background 0.3s, color 0.3s;
+    }
+    .service-box:hover .icon-wrap {
+      background: #43ba7f;
+      color: #fff;
+    }
+    .service-box h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #222;
+    }
+    .service-box p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .service-box .read-more {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0a9f55;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .service-box .read-more:hover { gap: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header-area header-sticky wow animate__animated animate__slideInDown" data-wow-duration="0.75s" data-wow-delay="0s">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav class="main-nav">
+            <a href="index.html" class="logo"><img src="assets/images/logo.png" alt=""></a>
+            <ul class="nav">
+              <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
+              <li class="scroll-to-section"><a href="#services">Services</a></li>
+              <li class="scroll-to-section"><a href="#about">About</a></li>
+              <li class="has-sub">
+                <a href="javascript:void(0)">Pages</a>
+                <ul class="sub-menu">
+                  <li><a href="about-us.html">About Us</a></li>
+                  <li><a href="our-services.html">Our Services</a></li>
+                  <li><a href="contact-us.html">Contact Us</a></li>
+                </ul>
+              </li>
+              <li class="scroll-to-section"><a href="#testimonials">Testimonials</a></li>
+              <li><a href="contact-us.html">Contact Support</a></li>
+            </ul>
+            <a class="menu-trigger"><span>Menu</span></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Slider -->
+  <div class="swiper-container wow animate__animated animate__fadeIn" id="top" data-wow-duration="1s" data-wow-delay="0.4s">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <div class="slide-inner" style="background-image:url(assets/images/slide-01.jpg)">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-8">
+                <div class="header-text">
+                  <h2>Lorem <em>Ipsum</em> Dolor<br>&amp; Sit <em>Amet</em> Consectetur</h2>
+                  <div class="div-dec"></div>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.</p>
+                  <div class="buttons">
+                    <div class="green-button"><a href="#">Discover More</a></div>
+                    <div class="orange-button"><a href="#">Contact Us</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="slide-inner" style="background-image:url(assets/images/slide-02.jpg)">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-8">
+                <div class="header-text">
+                  <h2><em>Pellentesque</em> Habitant<br>&amp; Morbi <em>Tristique</em></h2>
+                  <div class="div-dec"></div>
+                  <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante.</p>
+                  <div class="buttons">
+                    <div class="green-button"><a href="#">Discover More</a></div>
+                    <div class="orange-button"><a href="#">Contact Us</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="slide-inner" style="background-image:url(assets/images/slide-03.jpg)">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-8">
+                <div class="header-text">
+                  <h2>Aenean <em>Commodo</em><br>&amp; Ligula <em>Eget</em> Dolor</h2>
+                  <div class="div-dec"></div>
+                  <p>Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec.</p>
+                  <div class="buttons">
+                    <div class="green-button"><a href="#">Discover More</a></div>
+                    <div class="orange-button"><a href="#">Contact Us</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-button-next swiper-button-white"></div>
+    <div class="swiper-button-prev swiper-button-white"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       USER PROFILE SECTION
+  ════════════════════════════════════════ -->
+  <section class="user-profile-section" id="profiles">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3 wow animate__animated animate__fadeInDown" data-wow-duration="1s" data-wow-delay="0.2s">
+          <div class="section-heading text-center">
+            <h6>Our Team</h6>
+            <h4>Meet The People</h4>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+
+        <!-- Profile Card 1 -->
+        <div class="col-lg-3 col-md-6 wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="0.1s">
+          <div class="profile-card">
+            <div class="avatar-placeholder"><i class="fa fa-user"></i></div>
+            <h5>Lorem Ipsum</h5>
+            <p class="role">Chief Executive Officer</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="num">128</span>
+                <span class="label">Projects</span>
+              </div>
+              <div class="stat">
+                <span class="num">4.9</span>
+                <span class="label">Rating</span>
+              </div>
+              <div class="stat">
+                <span class="num">12y</span>
+                <span class="label">Exp.</span>
+              </div>
+            </div>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Card 2 -->
+        <div class="col-lg-3 col-md-6 wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s">
+          <div class="profile-card">
+            <div class="avatar-placeholder"><i class="fa fa-user"></i></div>
+            <h5>Dolor Sit Amet</h5>
+            <p class="role">Chief Technology Officer</p>
+            <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="num">94</span>
+                <span class="label">Projects</span>
+              </div>
+              <div class="stat">
+                <span class="num">4.8</span>
+                <span class="label">Rating</span>
+              </div>
+              <div class="stat">
+                <span class="num">9y</span>
+                <span class="label">Exp.</span>
+              </div>
+            </div>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Card 3 -->
+        <div class="col-lg-3 col-md-6 wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="0.3s">
+          <div class="profile-card">
+            <div class="avatar-placeholder"><i class="fa fa-user"></i></div>
+            <h5>Consectetur Elit</h5>
+            <p class="role">Head of Design</p>
+            <p>Aenean commodo ligula eget dolor. Aenean massa cum sociis natoque penatibus et magnis dis.</p>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="num">76</span>
+                <span class="label">Projects</span>
+              </div>
+              <div class="stat">
+                <span class="num">4.7</span>
+                <span class="label">Rating</span>
+              </div>
+              <div class="stat">
+                <span class="num">7y</span>
+                <span class="label">Exp.</span>
+              </div>
+            </div>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Card 4 -->
+        <div class="col-lg-3 col-md-6 wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="0.4s">
+          <div class="profile-card">
+            <div class="avatar-placeholder"><i class="fa fa-user"></i></div>
+            <h5>Adipiscing Magna</h5>
+            <p class="role">Financial Advisor</p>
+            <p>Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem nulla consequat massa quis.</p>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="num">61</span>
+                <span class="label">Projects</span>
+              </div>
+              <div class="stat">
+                <span class="num">4.9</span>
+                <span class="label">Rating</span>
+              </div>
+              <div class="stat">
+                <span class="num">5y</span>
+                <span class="label">Exp.</span>
+              </div>
+            </div>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SERVICES SECTION
+  ════════════════════════════════════════ -->
+  <section class="new-services-section" id="services">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3 wow animate__animated animate__fadeInDown" data-wow-duration="1s" data-wow-delay="0.2s">
+          <div class="section-heading text-center">
+            <h6>What We Offer</h6>
+            <h4>Lorem Ipsum Services</h4>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+
+        <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInLeft" data-wow-duration="1s" data-wow-delay="0.1s">
+          <div class="service-box">
+            <div class="icon-wrap"><i class="fas fa-archive"></i></div>
+            <h4>Lorem Ipsum Dolor</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim.</p>
+            <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s">
+          <div class="service-box">
+            <div class="icon-wrap"><i class="fas fa-cloud"></i></div>
+            <h4>Sit Amet Consectetur</h4>
+            <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas vestibulum tortor quam.</p>
+            <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s">
+          <div class="service-box">
+            <div class="icon-wrap"><i class="fas fa-charging-station"></i></div>
+            <h4>Adipiscing Elit Sed</h4>
+            <p>Aenean commodo ligula eget dolor aenean massa cum sociis natoque penatibus et magnis dis parturient montes nascetur.</p>
+            <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInLeft" data-wow-duration="1s" data-wow-delay="0.2s">
+          <div class="service-box">
+            <div class="icon-wrap"><i class="fas fa-suitcase"></i></div>
+            <h4>Eiusmod Tempor</h4>
+            <p>Donec quam felis ultricies nec pellentesque eu pretium quis sem nulla consequat massa quis enim donec pede justo.</p>
+            <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="0.3s">
+          <div class="service-box">
+            <div class="icon-wrap"><i class="fas fa-archway"></i></div>
+            <h4>Incididunt Labore</h4>
+            <p>In enim justo rhoncus ut imperdiet a venenatis vitae justo nullam dictum felis eu pede mollis pretium integer tincidunt.</p>
+            <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInRight" data-wow-duration="1s" data-wow-delay="0.4s">
+          <div class="service-box">
+            <div class="icon-wrap"><i class="fas fa-puzzle-piece"></i></div>
+            <h4>Dolore Magna Aliqua</h4>
+            <p>Cras dapibus vivamus elementum semper nisi aenean vulputate eleifend tellus aenean leo ligula porttitor eu consequat vitae.</p>
+            <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="simple-cta wow animate__animated animate__fadeIn" data-wow-duration="1s" data-wow-delay="0.2s">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5">
+          <h4>Lorem <em>Ipsum</em> Dolor and <strong>Sit Amet</strong> Consectetur</h4>
+        </div>
+        <div class="col-lg-7">
+          <div class="buttons">
+            <div class="green-button"><a href="#">Discover More</a></div>
+            <div class="orange-button"><a href="#">Contact Us</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- <section class="about-us" id="about">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3 wow animate__animated animate__fadeInDown" data-wow-duration="1s" data-wow-delay="0.25s">
+          <div class="section-heading text-center">
+            <h6>Lorem Ipsum</h6>
+            <h4>Dolor Sit Amet</h4>
+          </div>
+        </div>
+        <div class="col-lg-8 wow animate__animated animate__fadeInLeft" data-wow-duration="1s" data-wow-delay="0.3s">
+          <div class="naccs">
+            <div class="tabs">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="menu">
+                    <div class="active gradient-border"><span>Lorem Ipsum</span></div>
+                    <div class="gradient-border"><span>Dolor Sit</span></div>
+                    <div class="gradient-border"><span>Amet Elit</span></div>
+                  </div>
+                </div>
+                <div class="col-lg-12">
+                  <ul class="nacc">
+                    <li class="active">
+                      <div>
+                        <div class="main-list">
+                          <span class="title">Project Title</span>
+                          <span class="title">Budget</span>
+                          <span class="title">Deadline</span>
+                          <span class="title">Client</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Lorem Ipsum Dolor</span>
+                          <span class="item">$1,500 to $2,200</span>
+                          <span class="item">2024 Dec 12</span>
+                          <span class="item">Sit Amet Co.</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Consectetur Adipiscing</span>
+                          <span class="item">$2,500 to $3,600</span>
+                          <span class="item">2024 Dec 10</span>
+                          <span class="item">Elit Corp.</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Sed Do Eiusmod</span>
+                          <span class="item">$2,500 to $4,200</span>
+                          <span class="item">2024 Dec 8</span>
+                          <span class="item">Tempor Ltd.</span>
+                        </div>
+                        <div class="list-item last-item">
+                          <span class="item item-title">Incididunt Labore</span>
+                          <span class="item">$3,000 to $6,600</span>
+                          <span class="item">2024 Dec 2</span>
+                          <span class="item">Dolore Inc.</span>
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div>
+                        <div class="main-list">
+                          <span class="title">Project Title</span>
+                          <span class="title">Budget</span>
+                          <span class="title">Deadline</span>
+                          <span class="title">Client</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Magna Aliqua Ut</span>
+                          <span class="item">$500 to $800</span>
+                          <span class="item">2024 Nov 24</span>
+                          <span class="item">Enim Co.</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Quis Nostrud</span>
+                          <span class="item">$1,500 to $3,000</span>
+                          <span class="item">2024 Nov 18</span>
+                          <span class="item">Exercitation Ltd.</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Ullamco Laboris</span>
+                          <span class="item">$2,200 to $4,400</span>
+                          <span class="item">2024 Nov 10</span>
+                          <span class="item">Nisi Corp.</span>
+                        </div>
+                        <div class="list-item last-item">
+                          <span class="item item-title">Aliquip Ex Ea</span>
+                          <span class="item">$1,100 to $2,400</span>
+                          <span class="item">2024 Nov 3</span>
+                          <span class="item">Commodo Inc.</span>
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div>
+                        <div class="main-list">
+                          <span class="title">Project Title</span>
+                          <span class="title">Budget</span>
+                          <span class="title">Estimated</span>
+                          <span class="title">Technology</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Duis Aute Irure</span>
+                          <span class="item">$2,000 to $5,000</span>
+                          <span class="item">2024 Nov 28</span>
+                          <span class="item">Lorem Stack</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Dolor In Reprehenderit</span>
+                          <span class="item">$1,500 to $3,000</span>
+                          <span class="item">2024 Nov 18</span>
+                          <span class="item">Ipsum Framework</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="item item-title">Voluptate Velit Esse</span>
+                          <span class="item">$3,000 to $6,000</span>
+                          <span class="item">2024 Nov 10</span>
+                          <span class="item">Dolor Engine</span>
+                        </div>
+                        <div class="list-item last-item">
+                          <span class="item item-title">Cillum Dolore Eu</span>
+                          <span class="item">$1,800 to $4,400</span>
+                          <span class="item">2024 Nov 3</span>
+                          <span class="item">Fugiat Tools</span>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 wow animate__animated animate__fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s">
+          <div class="right-content">
+            <h4>Lorem ipsum dolor sit amet consectetur adipiscing elit</h4>
+            <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation.<br><br>Ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate.</p>
+            <div class="green-button">
+              <a href="about-us.html">Discover More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="calculator">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7 wow animate__animated animate__fadeInLeft" data-wow-duration="1s" data-wow-delay="0.2s">
+          <div class="left-image">
+            <img src="assets/images/calculator-image.png" alt="">
+          </div>
+        </div>
+        <div class="col-lg-5 wow animate__animated animate__fadeInRight" data-wow-duration="1s" data-wow-delay="0.2s">
+          <div class="section-heading">
+            <h6>Lorem Ipsum</h6>
+            <h4>Dolor Sit Amet Plan</h4>
+          </div>
+          <form id="calculate" action="" method="get">
+            <div class="row">
+              <div class="col-lg-6">
+                <fieldset>
+                  <label for="name">Lorem Ipsum</label>
+                  <input type="name" name="name" id="name" autocomplete="on" required>
+                </fieldset>
+              </div>
+              <div class="col-lg-6">
+                <fieldset>
+                  <label for="email">Dolor Email</label>
+                  <input type="text" name="email" id="email" pattern="[^ @]*@[^ @]*" required="">
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <label for="subject">Sit Amet Subject</label>
+                  <input type="subject" name="subject" id="subject" autocomplete="on">
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <label for="chooseOption" class="form-label">Lorem Reason</label>
+                  <select name="Category" class="form-select" id="chooseOption">
+                    <option selected>Choose an Option</option>
+                    <option value="Lorem Ipsum">Lorem Ipsum</option>
+                    <option value="Dolor Sit">Dolor Sit</option>
+                    <option value="Amet Elit">Amet Elit</option>
+                    <option value="Consectetur">Consectetur</option>
+                  </select>
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="orange-button">Submit Now</button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3 wow animate__animated animate__fadeInDown" data-wow-duration="1s" data-wow-delay="0.25s">
+          <div class="section-heading text-center">
+            <h6>Lorem Ipsum</h6>
+            <h4>Dolor Sit Amet</h4>
+          </div>
+        </div>
+        <div class="col-lg-10 offset-lg-1 wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="0.3s">
+          <div class="owl-testimonials owl-carousel" style="position: relative; z-index: 5;">
+            <div class="item">
+              <i class="fa fa-quote-left"></i>
+              <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco."</p>
+              <h4>Lorem Ipsum</h4>
+              <span>Dolor Sit Amet</span>
+              <div class="right-image"><img src="assets/images/testimonials-01.jpg" alt=""></div>
+            </div>
+            <div class="item">
+              <i class="fa fa-quote-left"></i>
+              <p>"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam feugiat vitae ultricies eget tempor sit amet ante."</p>
+              <h4>Consectetur Elit</h4>
+              <span>Adipiscing Manager</span>
+              <div class="right-image"><img src="assets/images/testimonials-01.jpg" alt=""></div>
+            </div>
+            <div class="item">
+              <i class="fa fa-quote-left"></i>
+              <p>"Aenean commodo ligula eget dolor aenean massa cum sociis natoque penatibus et magnis dis parturient montes nascetur ridiculus mus donec quam felis."</p>
+              <h4>Amet Adipiscing</h4>
+              <span>Tempor Specialist</span>
+              <div class="right-image"><img src="assets/images/testimonials-01.jpg" alt=""></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners wow animate__animated animate__fadeIn" data-wow-duration="1s" data-wow-delay="0.25s">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-2 col-sm-4 col-6"><div class="item"><img src="assets/images/client-01.png" alt=""></div></div>
+        <div class="col-lg-2 col-sm-4 col-6"><div class="item"><img src="assets/images/client-01.png" alt=""></div></div>
+        <div class="col-lg-2 col-sm-4 col-6"><div class="item"><img src="assets/images/client-01.png" alt=""></div></div>
+        <div class="col-lg-2 col-sm-4 col-6"><div class="item"><img src="assets/images/client-01.png" alt=""></div></div>
+        <div class="col-lg-2 col-sm-4 col-6"><div class="item"><img src="assets/images/client-01.png" alt=""></div></div>
+        <div class="col-lg-2 col-sm-4 col-6"><div class="item"><img src="assets/images/client-01.png" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wow animate__animated animate__fadeIn" data-wow-duration="1s" data-wow-delay="0.25s">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <p>Copyright © 2024 Lorem Ipsum Co., Ltd. All Rights Reserved.
+          <br>Designed by <a rel="sponsored" href="https://templatemo.com" target="_blank">TemplateMo</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/isotope.min.js"></script>
+  <script src="assets/js/owl-carousel.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/swiper.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+  <script src="assets/js/custom.js"></script>
+  <script>
+    new WOW({
+      animateClass: 'animate__animated',
+      offset: 80,
+      mobile: true,
+      live: true
+    }).init();
+
+    var interleaveOffset = 0.5;
+    var swiperOptions = {
+      loop: true, speed: 1000, grabCursor: true,
+      watchSlidesProgress: true,
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      on: {
+        progress: function() {
+          var swiper = this;
+          for (var i = 0; i < swiper.slides.length; i++) {
+            var slideProgress = swiper.slides[i].progress;
+            var innerOffset = swiper.width * interleaveOffset;
+            var innerTranslate = slideProgress * innerOffset;
+            swiper.slides[i].querySelector(".slide-inner").style.transform =
+              "translate3d(" + innerTranslate + "px, 0, 0)";
+          }
+        },
+        touchStart: function() {
+          var swiper = this;
+          for (var i = 0; i < swiper.slides.length; i++) swiper.slides[i].style.transition = "";
+        },
+        setTransition: function(speed) {
+          var swiper = this;
+          for (var i = 0; i < swiper.slides.length; i++) {
+            swiper.slides[i].style.transition = speed + "ms";
+            swiper.slides[i].querySelector(".slide-inner").style.transition = speed + "ms";
+          }
+        }
+      }
+    };
+    var swiper = new Swiper(".swiper-container", swiperOptions);
+  </script>
+</body>
+</html>
